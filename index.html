@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Kanak 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="scrollProgress"></div>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <canvas id="effectCanvas"></canvas>
+
+    <nav class="floating-nav">
+        <a href="#hero">✨ Start</a>
+        <a href="#letter">💌 Letter</a>
+        <a href="#bouquet">🌹 Bouquet</a>
+        <a href="#gallery">📸 Gallery</a>
+        <a href="#proposal">💍 Proposal</a>
+    </nav>
+
+    <div class="fixed-utilities">
+        <button class="util-btn" id="themeToggle" title="Toggle Magical Environment">☀️</button>
+        
+        <div class="premium-player">
+            <button class="player-btn" id="prevTrack" title="Previous">⏮</button>
+            <button class="player-btn" id="playPauseBtn" title="Play Ambient Music">▶</button>
+            <button class="player-btn" id="nextTrack" title="Next">⏭</button>
+            <button class="player-btn" id="muteToggle" title="Mute/Unmute">🔊</button>
+            <div class="volume-slider-container">
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
+            </div>
+        </div>
+    </div>
+
+    <audio id="romanticAudio" loop preload="auto">
+        <source src="I Think They Call This Love (Cover).mp3" type="audio/mpeg">
+    </audio>
+
+    <main>
+
+        <section id="hero" class="hero-section">
+            <div class="intro-container">
+                <h1 class="welcome-title">💖 For Someone Very Special 💖</h1>
+                <h2 class="reveal-name">🌹 Dear Kanak 🌹</h2>
+                <p class="typing-text" id="heroTyping"></p>
+            </div>
+        </section>
+
+        <section id="letter" class="scroll-section">
+            <div class="glass-card letter-card">
+                <div class="wax-seal-wrapper" id="waxSealWrapper">
+                    <div class="wax-seal" id="waxSeal">💝</div>
+                    <p class="seal-hint">Click the wax seal to open Kanak's letter</p>
+                </div>
+                <div class="letter-inner" id="letterInner">
+                    <div class="letter-text" id="proposalLetter"></div>
+                    <div class="signature" id="signature">Always Yours ❤️</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bouquet" class="scroll-section">
+            <div class="glass-card bouquet-card">
+                <h2>A Luxury Bouquet Crafted For You</h2>
+                <div class="gift-box-wrapper" id="giftBoxWrapper">
+                    <div class="virtual-giftbox" id="giftBox">🎁</div>
+                    <p class="gift-hint">Unbox your floral arrangement</p>
+                </div>
+                <div class="garden-display" id="gardenDisplay">
+                    </div>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <div class="glass-card text-center">
+                <h2>Kanak Verification Meter</h2>
+                <div class="heart-meter-container">
+                    <div class="meter-heart" id="meterHeart">❤️</div>
+                    <div class="meter-display" id="meterDisplay">0%</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scroll-section">
+            <h2 class="section-heading">Beautiful Memories</h2>
+            <div class="timeline-container">
+                <div class="glass-card timeline-item">
+                    <span class="timeline-meta">Chapter I</span>
+                    <h3>The Spark 💫</h3>
+                    <p>The unforgettable cosmic alignment when our paths first crossed, shifting reality forever.</p>
+                </div>
+                <div class="glass-card timeline-item">
+                    <span class="timeline-meta">Chapter II</span>
+                    <h3>Shared Laughter 🍕</h3>
+                    <p>Hours translating into seconds over endless inside jokes and effortless conversations.</p>
+                </div>
+                <div class="glass-card timeline-item">
+                    <span class="timeline-meta">Chapter III</span>
+                    <h3>Unwavering Trust 🤍</h3>
+                    <p>Building an unbreakable foundation safe from the storms of life, rooted entirely in you.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="scroll-section">
+            <h2 class="section-heading">Visualizing Our Horizon</h2>
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">✨ Reflection</div>
+                    <div class="carousel-slide">🌸 Kindness</div>
+                    <div class="carousel-slide">💫 Eternity</div>
+                    <div class="carousel-slide">👑 Grace</div>
+                </div>
+                <div class="carousel-nav">
+                    <button class="control-btn" id="prevSlide">◀</button>
+                    <button class="control-btn" id="nextSlide">▶</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="scroll-section utility-grid">
+            <div class="glass-card">
+                <h3>Compliment Generator</h3>
+                <p id="complimentDisplay" class="interaction-output">Click below to read a thought...</p>
+                <button class="action-btn" id="complimentBtn">✨ Surprise Me</button>
+            </div>
+            <div class="glass-card">
+                <h3>Mystery Gift Box</h3>
+                <p id="surpriseDisplay" class="interaction-output">A box of unexpected marvels...</p>
+                <button class="action-btn" id="surpriseBtn">🎁 Open Surprise</button>
+            </div>
+        </section>
+
+        <section id="proposal" class="scroll-section final-proposal-box">
+            <div class="glass-card text-center proposal-card">
+                <h2 class="proposal-title">🌹 Kanak...</h2>
+                <h3 class="proposal-sub">💖 Will You Be Mine? 💖</h3>
+                <div class="proposal-btn-group">
+                    <button class="action-btn yes-btn" id="btnYes">💖 YES</button>
+                    <button class="action-btn maybe-btn" id="btnMaybe">🙈 MAYBE</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="grand-finale-overlay" id="grandFinale">
+            <div class="finale-content">
+                <h1 class="finale-title">❤️ Thank You, Kanak ❤️</h1>
+                <p class="finale-message">"No matter what your answer is, you'll always have a special place in my heart. Thank you for being such a wonderful person. You make life brighter just by being yourself."</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
